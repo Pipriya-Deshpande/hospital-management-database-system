@@ -431,8 +431,12 @@ CREATE TABLE Therapy (
 );
 -- Report Sources Table
 CREATE TABLE Report_Sources (
-    source_id INT PRIMARY KEY AUTO_INCREMENT,
-    primaryid DOUBLE,
-    source_type VARCHAR(50),
-    FOREIGN KEY (primaryid) REFERENCES Demographic(primaryid)
+    primaryid DOUBLE NOT NULL,
+    caseid BIGINT,
+    rpsr_cod VARCHAR(10) NOT NULL,
+
+    PRIMARY KEY (primaryid, rpsr_cod),
+
+    FOREIGN KEY (primaryid)
+        REFERENCES Demographic(primaryid)
 );
